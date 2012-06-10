@@ -1,20 +1,20 @@
-# !calc
+## !calc
 A Reverse Polish calculator
 
-# !date or !time
+## !date or !time
 Gives the date and time
 
-# !joins
+## !joins
 Lists the list of joins since the bot started up
 
-# !killertrout
+## !killertrout
 Kills the bot
 
-# !lart
+## !lart
 Insults things
 
-# !rand
+## !rand
 Responds with random line from database
 
-# !say
+## !say
 Say a line to a channel, only accessible from private message
