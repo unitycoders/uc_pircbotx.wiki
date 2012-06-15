@@ -31,6 +31,9 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | lart info (id)
 | displays information about the lart with (id)
 |-
+| lart alter (id) (message)
+| alters the lart with (id) to have (message)
+|-
 | lart list
 | list all lart IDs in the database
 |-
