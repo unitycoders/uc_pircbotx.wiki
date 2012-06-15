@@ -1,3 +1,3 @@
 Welcome to the uc_pircbotx wiki!
 
-[[Commands]]
+See [[Commands]], or the far nicer [[CommandTable]] for details of the commands that are currently available.
