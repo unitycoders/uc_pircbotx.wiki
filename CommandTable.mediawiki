@@ -20,7 +20,7 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | killertrout
 | Disconnects the bot from IRC
 |-
-|rowspan="6"| Lart
+|rowspan="7"| Lart
 |-
 | lart add (message)
 | Adds a new lart to the database (message must contain $who)
