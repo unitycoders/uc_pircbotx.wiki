@@ -1,0 +1,47 @@
+Below is a syntax table for bot commands and what they do. If you would like an outline of all available commands please see the [[commands]] page.
+
+{|
+! Command
+! Action
+! Description
+|-
+| Calc
+| (none)
+| A basic 4 function postfix calculator
+|-
+|rowspan="2"| DateTime
+| Date
+| Displays the current date and time
+|-
+|Time
+| Displays the current time
+|-
+| KillerTrout
+| (none)
+| Disconnects the bot from IRC
+|-
+|rowspan="6"| Lart
+|-
+| add (message)
+| Adds a new lart to the database (message must contain $who)
+|-
+| delete (id)
+| removes the lart with (id) from the database
+|-
+| info (id)
+| displays information about the lart with (id)
+|-
+| list
+| list all lart IDs in the database
+|-
+| (thing)
+| picks a lart at random and insults (thing)
+|-
+| Rand
+| (none)
+| Repeats a random line from the channel log
+|-
+| Say
+| (none)
+| Makes the bot say things
+|}
