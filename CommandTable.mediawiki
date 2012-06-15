@@ -10,10 +10,10 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | A basic 4 function postfix calculator
 |-
 |rowspan="2"| DateTime
-| Date
+| date
 | Displays the current date and time
 |-
-|Time
+| time
 | Displays the current time
 |-
 | KillerTrout
