@@ -22,19 +22,19 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 |-
 |rowspan="6"| Lart
 |-
-| add (message)
+| lart add (message)
 | Adds a new lart to the database (message must contain $who)
 |-
-| delete (id)
+| lart delete (id)
 | removes the lart with (id) from the database
 |-
-| info (id)
+| lart info (id)
 | displays information about the lart with (id)
 |-
-| list
+| lart list
 | list all lart IDs in the database
 |-
-| (thing)
+| lart (thing)
 | picks a lart at random and insults (thing)
 |-
 | Rand
@@ -45,3 +45,5 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | say (channel) (message)
 | Makes the bot say (message) in the channel (channel)
 |}
+
+each thing in brackets represents an argument to an action. Each action is prefixed with '!'.
