@@ -9,8 +9,11 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | calc (postfix sum)
 | A basic 4 function postfix calculator
 |-
-|rowspan="2"| DateTime
+|rowspan="3"| DateTime
 | date
+| Displays the current date
+|-
+| datetime
 | Displays the current date and time
 |-
 | time
@@ -43,10 +46,6 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | Rand
 | rand
 | Repeats a random line from the channel log
-|-
-| Say
-| say (channel) (message)
-| Makes the bot say (message) in the channel (channel)
 |}
 
 each thing in brackets represents an argument to an action. Each action is prefixed with '!'.
