@@ -46,6 +46,13 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | Rand
 | rand
 | Repeats a random line from the channel log
+|-
+| rowspan="2" | Karma
+| add/increment [thing]
+| gives karma to [thing]
+|-
+| remove/decrement [thing]
+| removes karma from [thing]
 |}
 
 each thing in brackets represents an argument to an action. Each action is prefixed with '!'.
