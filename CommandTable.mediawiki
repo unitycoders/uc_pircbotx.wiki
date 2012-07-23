@@ -53,6 +53,13 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 |-
 | remove/decrement (thing)
 | removes karma from (thing)
+|-
+| rowspan="2" | Help
+| help
+| Displays all the loaded commands in the system.
+|-
+| help commands (command)
+| Displays the sub commands for a given command
 |}
 
 each thing in brackets represents an argument to an action. Each action is prefixed with '!'.
