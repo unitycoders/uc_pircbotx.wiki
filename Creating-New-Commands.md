@@ -1,4 +1,4 @@
-The process for creating new commands is very simple.
+The process for creating new commands is very simple, they are simply an annotated Java class.
 
 ## Writing the plugin
 ### Create the class
