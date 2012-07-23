@@ -7,7 +7,7 @@ Firstly, you need to create your new Java class. This can be in any package but 
 ```java
 package uk.co.unitycoders.pircbotx.commands;
 
-public class HelpCommand {
+public class HelloCommand {
 
 }
 ```
@@ -18,6 +18,9 @@ Next you need to create some methods for the bot. The method singature for comma
 
 ```java
 package uk.co.unitycoders.pircbotx.commands;
+
+import org.pircbotx.PircBotX;
+import org.pircbotx.hooks.events.MessageEvent;
 
 public class HelloCommand {
 
