@@ -1,0 +1,1 @@
+[ChangeLog of pircbot](http://code.google.com/p/pircbotx/wiki/ChangeLog#1.8_-_January_11th,_2013)
