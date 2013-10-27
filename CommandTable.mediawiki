@@ -16,8 +16,26 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | datetime
 | Displays the current date and time
 |-
-| time
+| Time
 | Displays the current time
+|-
+| Help 
+| help commands (command)
+| Displays the actions for a given command
+|-
+| joins
+| joins
+| Displays a list of joins
+|-
+| rowspan="3"| Karma
+| karma (target)
+| Displays current karma for target
+|-
+| karma (add/increment) (target)
+| Add karma to target
+|-
+| karma (remove/decrement) (target)
+| Remove karma from target
 |-
 | KillerTrout
 | killertrout
@@ -46,20 +64,6 @@ Below is a syntax table for bot commands and what they do. If you would like an 
 | Rand
 | rand
 | Repeats a random line from the channel log
-|-
-| rowspan="2" | Karma
-| add/increment (thing)
-| gives karma to (thing)
-|-
-| remove/decrement (thing)
-| removes karma from (thing)
-|-
-| rowspan="2" | Help
-| help
-| Displays all the loaded commands in the system.
-|-
-| help commands (command)
-| Displays the actions for a given command
 |}
 
 each thing in brackets represents an argument to an action. Each action is prefixed with '!'.
