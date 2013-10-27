@@ -14,17 +14,17 @@ public class HelloCommand {
 
 ### Write your method signatures
 Next you need to create some methods for the bot. The method singature for command actions is as follows:
-`public void onInfo(MessageEvent<PircBotX> event)` where Info is the name of the action you want to implement. It's attually not important what the method is named, but naming it in this fasion will help you find it again if you need to later.
+`public void onInfo(Message message)` where Info is the name of the action you want to implement. It's attually not important what the method is named, but naming it in this fasion will help you find it again if you need to later.
 
 ```java
 package uk.co.unitycoders.pircbotx.commands;
 
-import org.pircbotx.PircBotX;
-import org.pircbotx.hooks.events.MessageEvent;
+import uk.co.unitycoders.pircbotx.commandprocessor.Command;
+import uk.co.unitycoders.pircbotx.commandprocessor.Message;
 
 public class HelloCommand {
 
-    public void onHello(MessageEvent<PircBotX> event) {
+    public void onHello(Message message) {
     }
 
 }
@@ -36,13 +36,12 @@ Next write your action logic in the method. If you want to know what methods are
 ```java
 package uk.co.unitycoders.pircbotx.commands;
 
-import org.pircbotx.PircBotX;
-import org.pircbotx.hooks.events.MessageEvent;
+import uk.co.unitycoders.pircbotx.commandprocessor.Message;
 
 public class HelloCommand {
 
-    public void onHello(MessageEvent<PircBotX> event) {
-        event.respond("Hello, World!");
+    public void onHello(Messages message) {
+        message.respond("Hello, World!");
     }
 
 }
@@ -60,17 +59,18 @@ package uk.co.unitycoders.pircbotx.commands;
 import org.pircbotx.PircBotX;
 import org.pircbotx.hooks.events.MessageEvent;
 import uk.co.unitycoders.pircbotx.commandprocessor.Command;
+import uk.co.unitycoders.pircbotx.commandprocessor.Message;
 
 public class HelloCommand {
 
     @Command
-    public void onHello(MessageEvent<PircBotX> event) {
-        event.respond("Hello, World!");
+    public void onHello(Message message) {
+        message.respond("Hello, World!");
     }
 
     @Command("goodbye")
-    public void onGoodbye(MessageEvent<PircBotX> event) {
-        event.respond("Goodbye, World!");
+    public void onGoodbye(Message message) {
+        message.respond("Goodbye, World!");
     }
 
 }
