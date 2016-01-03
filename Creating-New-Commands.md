@@ -2,27 +2,38 @@ The process for creating new commands is very simple, they are simply an annotat
 
 ## Writing the plugin
 ### Create the class
-Firstly, you need to create your new Java class. This can be in any package but for consistancy they are being stored in the package `uk.co.unitycoders.pircbotx.commands`. This class doesn't need to extend any other classes.
+Firstly, you need to create your new Java class. This can be in any package but for consistency they are being stored in the package `uk.co.unitycoders.pircbotx.commands`. This class should extend `uk.co.unitycoders.pircbotx.modules.AnnotationModule` in order to use the annotation system. You should pass the name of your command as an argument to AnnotationModule's constructor (see below).
 
 ```java
 package uk.co.unitycoders.pircbotx.commands;
 
-public class HelloCommand {
+import uk.co.unitycoders.pircbotx.modules.AnnotationModule;
+
+public class HelloCommand extends AnnotationModule {
+
+    public HelloCommand() {
+        super("hello");
+    }
 
 }
 ```
 
 ### Write your method signatures
-Next you need to create some methods for the bot. The method singature for command actions is as follows:
-`public void onInfo(Message message)` where Info is the name of the action you want to implement. It's attually not important what the method is named, but naming it in this fasion will help you find it again if you need to later.
+Next you need to create some methods for the bot. The method signature for command actions is as follows:
+`public void onInfo(Message message)` where Info is the name of the action you want to implement. It's actually not important what the method is named, but naming it in this fashion will help you find it again if you need to later.
 
 ```java
 package uk.co.unitycoders.pircbotx.commands;
 
+import uk.co.unitycoders.pircbotx.modules.AnnotationModule;
 import uk.co.unitycoders.pircbotx.commandprocessor.Command;
 import uk.co.unitycoders.pircbotx.commandprocessor.Message;
 
-public class HelloCommand {
+public class HelloCommand extends AnnotationModule {
+
+    public HelloCommand() {
+        super("hello");
+    }
 
     public void onHello(Message message) {
     }
@@ -36,9 +47,14 @@ Next write your action logic in the method. If you want to know what methods are
 ```java
 package uk.co.unitycoders.pircbotx.commands;
 
+import uk.co.unitycoders.pircbotx.modules.AnnotationModule;
 import uk.co.unitycoders.pircbotx.commandprocessor.Message;
 
-public class HelloCommand {
+public class HelloCommand extends AnnotationModule {
+
+    public HelloCommand() {
+        super("hello");
+    }
 
     public void onHello(Messages message) {
         message.respond("Hello, World!");
@@ -58,10 +74,16 @@ package uk.co.unitycoders.pircbotx.commands;
 
 import org.pircbotx.PircBotX;
 import org.pircbotx.hooks.events.MessageEvent;
+
+import uk.co.unitycoders.pircbotx.modules.AnnotationModule;
 import uk.co.unitycoders.pircbotx.commandprocessor.Command;
 import uk.co.unitycoders.pircbotx.commandprocessor.Message;
 
-public class HelloCommand {
+public class HelloCommand extends AnnotationModule {
+
+    public HelloCommand() {
+        super("hello");
+    }
 
     @Command
     public void onHello(Message message) {
@@ -77,13 +99,25 @@ public class HelloCommand {
 ```
 
 ### Inform the bot the plugin exists
-The next step is when we tell the bot the plugin exists. The bot's plugin list is hard coded at present, so this must be done by adding the command to the CommandProcessor in `bot.java`. This is done by using the line: `processor.register("pluginName", new MyCommandName());` (don't forget to import it!). This also allows you to inject any arguments you might want into the constructor.
+The next step is when we tell the bot the plugin exists. The bot's plugin list is determined from a file in `META-INF`. To add your plugin to the bot you simply need to add your command as a new line in `src/main/resources/META-INF/services/uk.co.unitycoders.pircbotx.modules.Module`. If you need to pass arguments to your plugin you will need to add it to `legacyModules` in `BotRunnable.java` instead.
 
-The plugin name can be any value which you like, but this will be what the bot responds to to invoke this plugin, so keep it relativley sane.
+Add it to the end of the list in `src/main/resources/META-INF/services/uk.co.unitycoders.pircbotx.modules.Module`:
+```
+uk.co.unitycoders.pircbotx.commands.CalcCommand
+uk.co.unitycoders.pircbotx.commands.RandCommand
+uk.co.unitycoders.pircbotx.commands.DateTimeCommand
+uk.co.unitycoders.pircbotx.commands.HelloCommand
+```
 
+Or you can do this in Java (`uk.co.unitycoders.pircbotx.BotRunnable`):
 ```java
-// Commands
-processor.register("hello", new Command());
+Module[] legacyModules = new Module[] {
+    ModuleUtils.wrap("factoid", new FactoidCommand(DBConnection.getFactoidModel()) ),
+    ModuleUtils.wrap("help", new HelpCommand(processor)),
+    ModuleUtils.wrap("plugins", new PluginCommand(processor)),
+    ModuleUtils.wrap("sesssion", new SessionCommand(security)),
+    new HelloCommand()
+};
 ```
 
 ## Running the bot
